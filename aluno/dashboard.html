@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTech - Espaço do Aluno</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Paleta de Cores Alinhada e Otimizada */
+        :root {
+            --primary-color: #1e40af;       /* Azul Céu Escuro / Royal Profundo */
+            --primary-hover: #1d4ed8;
+            --bg-main: #f8fafc;             
+            --text-main: #0f172a;           
+            --text-muted: #475569;         
+            --success: #16a34a;             
+            --warning: #ea580c;             
+            --danger: #dc2626;              
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0;
+        }
+
+        /* BARRA DO TOPO - NOVO AZUL CÉU ESCURO */
+        .navbar {
+            background: #102a43; /* Azul escuro mineral imponente */
+            border-bottom: 3px solid #1982c4; /* Linha de destaque azul céu */
+            padding: 1.1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-brand {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #ffffff; /* Texto branco para alto contraste */
+            letter-spacing: -0.5px;
+        }
+
+        .nav-brand span {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+            font-weight: 600;
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        /* Nome do Aluno Destacado no Topo */
+        #txtNomeAluno {
+            font-weight: 700;
+            color: #e2e8f0;
+            font-size: 1rem;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+            padding-right: 1.5rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* BOTÃO SAIR COM MUITA VIDA E CONTRASTE */
+        .btn-logout {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+            padding: 0.6rem 1.3rem;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .btn-logout:hover {
+            background: var(--danger);
+            color: #ffffff;
+            border-color: var(--danger);
+            box-shadow: 0 4px 14px rgba(220, 38, 26, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* CARDS DO PAINEL */
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: var(--text-main);
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        p.instrucao, .status-regra {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .tag-materia {
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: 1px solid #bfdbfe;
+        }
+
+        /* TABELAS */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th {
+            background: #f8fafc;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            padding: 0.85rem 1rem;
+            border-bottom: 2px solid #e2e8f0;
+            text-align: left;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #edf2f7;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .txt-bold {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* BADGES DE STATUS */
+        .status-badge {
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+
+        .badge-aprovado { background: #dcfce7; color: var(--success); }
+        .badge-reprovado { background: #fee2e2; color: var(--danger); }
+        .badge-processando { background: #fef3c7; color: #b45309; }
+
+        /* BOTÕES DE AÇÃO */
+        .btn-primary {
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background: #1e40af;
+            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+        }
+
+        .btn-cert-table {
+            background: var(--success);
+            color: white;
+            padding: 0.45rem 0.9rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+
+        .btn-cert-table:hover {
+            background: #15803d;
+            box-shadow: 0 4px 10px rgba(22, 163, 74, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA DE NAVEGAÇÃO ATUALIZADA -->
+    <nav class="navbar">
+        <div class="nav-brand">EduTech <span>Estudante</span></div>
+        <div class="nav-user">
+            <span id="txtNomeAluno">Carregando...</span>
+            <button class="btn-logout" onclick="efetuarLogout()">🚪 Sair do Sistema</button>
+        </div>
+    </nav>
+
+    <!-- CONTAINER PRINCIPAL -->
+    <div class="dashboard-container" style="padding: 2rem; max-width: 1200px; margin: 0 auto;">
+        
+        <!-- COMPONENTE 1: BLOQUEIO POR INADIMPLÊNCIA FINANCEIRA -->
+        <div id="alertaFinanceiro" class="card-alerta" style="display: none; background: #fee2e2; border-left: 5px solid var(--danger); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; gap: 1rem; align-items: center;">
+            <div style="font-size: 2rem;">⚠️</div>
+            <div>
+                <h3 style="margin: 0 0 0.25rem 0; color: var(--danger); font-weight: 700;">Acesso Restrito - Pendência Financeira Detectada</h3>
+                <p style="margin: 0; color: #7f1d1d;">Constamos uma irregularidade em sua mensalidade atual. Regularize junto à tesouraria para liberar a visualização de suas notas e boletim atualizado.</p>
+            </div>
+        </div>
+
+        <!-- SEÇÃO DE ESCOLHA DE NOVA DISCIPLINA -->
+        <div id="painelEscolhaMateria" class="card" style="display: none; border-left: 5px solid #1d4ed8; margin-bottom: 1.5rem;">
+            <h2>Solicitar Nova Matrícula</h2>
+            <p class="instrucao">Selecione abaixo em qual disciplina você deseja se matricular para iniciar o próximo ciclo de estudos.</p>
+            <div class="inline-form" style="margin-top: 1rem; display: flex; gap: 1rem;">
+                <select id="selectNovaMateria" style="padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; outline: none; flex: 1; background: #ffffff; color: var(--text-main); font-weight: 600;">
+                    <option value="" disabled selected>Escolha uma matéria disponível...</option>
+                </select>
+                <button class="btn-primary" onclick="solicitarNovaMatriculaAluno()">Confirmar Matrícula</button>
+            </div>
+        </div>
+
+        <!-- AVISO DE MATRÍCULA EM ANÁLISE -->
+        <div id="painelAvisoPendente" class="card" style="display: none; border-left: 5px solid var(--warning); margin-bottom: 1.5rem; background: #fff7ed;">
+            <p style="margin: 0; color: #7c2d12; font-size: 0.95rem; font-weight: 500;">
+                ⏳ <strong>Aviso da Secretaria:</strong> Sua solicitação para a disciplina <strong id="txtMateriaAvisoPendente" style="color: var(--warning);">---</strong> está em análise pela Coordenação Acadêmica. As notas serão exibidas assim que o vínculo for homologado.
+            </p>
+        </div>
+
+        <!-- CONTEÚDO ACADÊMICO PRINCIPAL -->
+        <div id="conteudoAcademicoValido" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            
+            <!-- SEÇÃO DE VISUALIZAÇÃO DO BOLETIM -->
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem;">
+                    <h2 style="margin:0;">Boletim de Notas Modulares</h2>
+                    <span class="tag-materia" id="txtNomeMateria">Disciplina: ---</span>
+                </div>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Módulo 1</th>
+                                <th>Módulo 2</th>
+                                <th>Módulo 3</th>
+                                <th>Módulo 4</th>
+                                <th>Pontuação Total</th>
+                                <th>Faltas Computadas</th>
+                                <th>Frequência</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td id="nota1">-</td>
+                                <td id="nota2">-</td>
+                                <td id="nota3">-</td>
+                                <td id="nota4">-</td>
+                                <td id="notaTotal" class="txt-bold" style="font-size: 1.1rem;">-</td>
+                                <td id="txtFaltas">-</td>
+                                <td id="txtFrequencia" class="txt-bold">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- CARD DE CRITÉRIOS DE APROVAÇÃO -->
+            <div class="card" style="background: #f8fafc; border: 1px dashed #cbd5e1;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                    <div>
+                        <span class="status-label" style="font-weight: 700; color: var(--text-muted); text-transform: uppercase; font-size: 0.85rem;">Resultado do Ciclo Atual:</span>
+                        <div style="margin-top: 0.25rem;">
+                            <span id="txtStatusAcademico" class="status-badge badge-processando" style="font-size: 1rem; padding: 0.5rem 1rem;">Calculando...</span>
+                        </div>
+                    </div>
+                    
+                    <div id="areaAcoesPainel" style="display: flex; gap: 1rem;">
+                        <a href="certificado.html?origem=atual" id="btnEmitirCertificadoLink" class="btn-cert-table" style="padding: 0.75rem 1.25rem; font-size: 0.95rem; display: none;">
+                            🏅 Emitir Certificado Desse Ciclo
+                        </a>
+                        <button id="btnIniciarNovoCicloForm" class="btn-primary" onclick="finalizarCicloEIrParaNovaMatricula()" style="display: none;">
+                            🔄 Concluir Matéria e Liberar Próxima
+                        </button>
+                    </div>
+                </div>
+                <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 1rem 0;">
+                <p class="status-regra" style="margin: 0;">Regra da Instituição: Mínimo de <strong>60 pontos acumulados</strong> e limite máximo de <strong>10 faltas</strong> por ciclo semestral.</p>
+            </div>
+
+            <!-- SEÇÃO HISTÓRICO -->
+            <div class="card">
+                <h2>Histórico de Conclusões Acadêmicas</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Componente Curricular / Curso</th>
+                                <th>Média Final Obtida</th>
+                                <th>Carga Horária</th>
+                                <th>Resultado</th>
+                                <th style="text-align: center;">Certificado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpoHistoricoAlunos">
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 2rem;">Nenhum ciclo anterior arquivado nesta conta.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="../banco.js"></script>
+    <script>
+        let alunoLogadoGlobal = null;
+
+        window.onload = function() {
+            const sessao = checarSessao('aluno');
+            if(!sessao) return;
+            carregarDadosDashboard(sessao.usuario);
+        };
+
+        function carregarDadosDashboard(usuarioNome) {
+            let db = obterBanco();
+            let aluno = db.listaAlunos.find(a => a.nome && a.nome.toLowerCase() === usuarioNome.toLowerCase());
+
+            if(!aluno) {
+                alert("Erro grave: Registro não localizado!");
+                return efetuarLogout();
+            }
+
+            alunoLogadoGlobal = aluno;
+            document.getElementById('txtNomeAluno').innerText = `Estudante: ${aluno.nome}`;
+
+            document.getElementById('painelEscolhaMateria').style.display = "none";
+            document.getElementById('painelAvisoPendente').style.display = "none";
+            document.getElementById('btnEmitirCertificadoLink').style.display = "none";
+            document.getElementById('btnIniciarNovoCicloForm').style.display = "none";
+
+            if (aluno.pendenciaFinanceira) {
+                document.getElementById('alertaFinanceiro').style.display = "flex";
+                document.getElementById('conteudoAcademicoValido').style.display = "none";
+                renderizarHistorico(aluno);
+                return;
+            }
+
+            document.getElementById('alertaFinanceiro').style.display = "none";
+            document.getElementById('conteudoAcademicoValido').style.display = "flex";
+
+            if (aluno.statusMatricula === "Aguardando Escolha") {
+                document.getElementById('painelEscolhaMateria').style.display = "block";
+                popularSelectMaterias(db);
+                limparBoletimEmTela("A definir pelo aluno");
+            } else if (aluno.statusMatricula === "Pendente Aprovação") {
+                document.getElementById('painelAvisoPendente').style.display = "block";
+                document.getElementById('txtMateriaAvisoPendente').innerText = aluno.materia;
+                limparBoletimEmTela(`Aguardando Homologação (${aluno.materia})`);
+            } else {
+                renderizarBoletimAluno(aluno);
+            }
+
+            renderizarHistorico(aluno);
+        }
+
+        function popularSelectMaterias(db) {
+            let select = document.getElementById('selectNovaMateria');
+            select.innerHTML = '<option value="" disabled selected>Escolha uma matéria disponível...</option>';
+            if(db.turmas) {
+                db.turmas.forEach(t => {
+                    let opt = document.createElement('option');
+                    opt.value = t;
+                    opt.innerText = t;
+                    select.appendChild(opt);
+                });
+            }
+        }
+
+        function solicitarNovaMatriculaAluno() {
+            let materiaSelecionada = document.getElementById('selectNovaMateria').value;
+            if(!materiaSelecionada) return alert("Por favor, selecione uma disciplina.");
+
+            let db = obterBanco();
+            let idx = db.listaAlunos.findIndex(a => a.id === alunoLogadoGlobal.id);
+            
+            if(idx !== -1) {
+                db.listaAlunos[idx].materia = materiaSelecionada;
+                db.listaAlunos[idx].statusMatricula = "Pendente Aprovação"; 
+                salvarBanco(db);
+                alert("Solicitação enviada com sucesso!");
+                carregarDadosDashboard(alunoLogadoGlobal.nome);
+            }
+        }
+
+        function limparBoletimEmTela(mensagemStatus) {
+            document.getElementById('txtNomeMateria').innerText = `Disciplina: ${mensagemStatus}`;
+            document.getElementById('nota1').innerText = "—";
+            document.getElementById('nota2').innerText = "—";
+            document.getElementById('nota3').innerText = "—";
+            document.getElementById('nota4').innerText = "—";
+            document.getElementById('notaTotal').innerText = "0 pts";
+            document.getElementById('txtFaltas').innerText = "0 de 40 faltas";
+            document.getElementById('txtFrequencia').innerText = "100%";
+            
+            let badge = document.getElementById('txtStatusAcademico');
+            badge.innerText = "Em Espera";
+            badge.className = "status-badge badge-processando";
+        }
+
+        function renderizarBoletimAluno(aluno) {
+            document.getElementById('txtNomeMateria').innerText = `Disciplina: ${aluno.materia}`;
+            
+            let nm = aluno.notasModulos || { n1: null, n2: null, n3: null, n4: null };
+            document.getElementById('nota1').innerText = nm.n1 !== null ? `${nm.n1} pts` : "—";
+            document.getElementById('nota2').innerText = nm.n2 !== null ? `${nm.n2} pts` : "—";
+            document.getElementById('nota3').innerText = nm.n3 !== null ? `${nm.n3} pts` : "—";
+            document.getElementById('nota4').innerText = nm.n4 !== null ? `${nm.n4} pts` : "—";
+
+            let analise = calcularSituacaoAluno(aluno);
+
+            document.getElementById('notaTotal').innerText = `${analise.somaNotas} pts`;
+            document.getElementById('txtFaltas').innerText = `${analise.totalFaltas} de 40 faltas`;
+            document.getElementById('txtFrequencia').innerText = `${analise.frequenciaPercent.toFixed(0)}%`;
+
+            let badge = document.getElementById('txtStatusAcademico');
+            badge.innerText = analise.situacao;
+            badge.className = "status-badge"; 
+
+            if(analise.situacao === "Concluído") {
+                badge.classList.add("badge-aprovado");
+                document.getElementById('btnEmitirCertificadoLink').style.display = "inline-flex"; 
+                document.getElementById('btnIniciarNovoCicloForm').style.display = "inline-block"; 
+            } else if(analise.situacao === "Retido / Reprovado") {
+                badge.classList.add("badge-reprovado");
+                document.getElementById('btnIniciarNovoCicloForm').style.display = "inline-block";
+            } else {
+                badge.classList.add("badge-processando");
+            }
+        }
+
+        function renderizarHistorico(aluno) {
+            const corpoHist = document.getElementById('corpoHistoricoAlunos');
+            if(aluno.historicoConclusoes && aluno.historicoConclusoes.length > 0) {
+                corpoHist.innerHTML = aluno.historicoConclusoes.map((h, index) => {
+                    const notaAprovada = h.nota >= 60;
+                    const faltasAprovadas = h.faltas !== undefined ? h.faltas <= 10 : true;
+                    const eAprovado = notaAprovada && faltasAprovadas;
+
+                    return `
+                        <tr>
+                            <td><strong>${h.materia}</strong></td>
+                            <td class="txt-bold">${h.nota} pts</td>
+                            <td>40 horas</td>
+                            <td>
+                                <span class="status-badge ${eAprovado ? 'badge-aprovado' : 'badge-reprovado'}">
+                                    ${eAprovado ? 'Aprovado' : 'Reprovado'}
+                                </span>
+                            </td>
+                            <td style="text-align: center;">
+                                ${eAprovado ? `
+                                    <a href="certificado.html?origem=historico&idx=${index}" class="btn-cert-table">
+                                        🏅 Imprimir
+                                    </a>
+                                ` : `<span style="color: var(--text-muted); font-size:0.85rem; font-weight:600;">Indisponível</span>`}
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            } else {
+                corpoHist.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 2rem;">Nenhum ciclo anterior arquivado nesta conta.</td></tr>`;
+            }
+        }
+
+        function finalizarCicloEIrParaNovaMatricula() {
+            let db = obterBanco();
+            let idx = db.listaAlunos.findIndex(a => a.id === alunoLogadoGlobal.id);
+
+            if(idx !== -1) {
+                let a = db.listaAlunos[idx];
+                let analise = calcularSituacaoAluno(a);
+
+                if(!a.historicoConclusoes) a.historicoConclusoes = [];
+                a.historicoConclusoes.push({
+                    materia: a.materia,
+                    nota: analise.somaNotas,
+                    faltas: analise.totalFaltas
+                });
+
+                a.materia = "Não Definida";
+                a.statusMatricula = "Aguardando Escolha";
+                a.faltas = 0;
+                a.notasModulos = { n1: null, n2: null, n3: null, n4: null };
+
+                salvarBanco(db);
+                alert("Progresso arquivado com sucesso no seu histórico! Escolha sua próxima disciplina abaixo.");
+                carregarDadosDashboard(alunoLogadoGlobal.nome);
+            }
+        }
+    </script>
+</body>
+</html>

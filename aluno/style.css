@@ -1,0 +1,142 @@
+/* style.css - Exclusivo do Ambiente Estudante */
+:root {
+    --primary: #00a8ff;       /* Azul Céu unificado */
+    --accent: #0097e6;        
+    --success: #28a745;       
+    --warning: #ffc107;       
+    --danger: #dc3545;        
+    --info: #17a2b8;          
+    --bg: #f4f6f9;            
+    --card-bg: #ffffff;
+    --text: #333333;          
+    --border: #dee2e6;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+}
+
+/* NAVBAR */
+.navbar {
+    background-color: var(--primary);
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.nav-brand { font-size: 1.25rem; font-weight: bold; }
+.nav-brand span { font-weight: 300; font-size: 0.9rem; opacity: 0.8; }
+.nav-user { display: flex; align-items: center; gap: 1rem; }
+.btn-logout {
+    background: transparent; border: 1px solid rgba(255,255,255,0.4);
+    color: white; padding: 0.4rem 0.8rem; border-radius: 4px; cursor: pointer;
+}
+.btn-logout:hover { background: rgba(255,255,255,0.1); }
+
+/* LAYOUT CONTAINER */
+.dashboard-container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* CARDS */
+.card {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02), 0 1px 3px rgba(0,0,0,0.05);
+    border: 1px solid var(--border);
+}
+.card h2 { margin-top: 0; font-size: 1.15rem; color: #1a202c; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+
+/* BADGES DE STATUS */
+.status-placeholder { font-size: 1.1rem; font-weight: bold; margin-bottom: 0.5rem; }
+.badge {
+    display: inline-block; padding: 0.25rem 0.6rem; border-radius: 4px;
+    font-size: 0.85rem; font-weight: bold; color: white;
+}
+.badge-success { background-color: var(--success); }
+.badge-warning { background-color: var(--warning); }
+.badge-danger { background-color: var(--danger); }
+.badge-info { background-color: var(--info); }
+
+/* CAIXA DE SOLICITAÇÃO DE CURSO */
+.solicitacao-box {
+    background-color: #edf2f7; padding: 1rem; border-radius: 6px; margin-top: 1rem;
+}
+.select-inline { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+.select-inline select { flex: 1; padding: 0.6rem; border-radius: 4px; border: 1px solid var(--border); }
+
+/* BOTOES */
+.btn-action {
+    padding: 0.6rem 1.2rem; border-radius: 4px; border: none; font-weight: 600;
+    cursor: pointer; background-color: var(--primary); color: white;
+}
+.btn-action:hover { opacity: 0.9; }
+.btn-secondary { background-color: #e2e8f0; color: var(--primary); border: 1px dashed var(--primary); }
+.btn-cert {
+    width: 100%; background: linear-gradient(135deg, #d4af37, #aa7c11); color: white;
+    border: 1px solid #b8860b; font-size: 1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.btn-group-column { display: flex; flex-direction: column; gap: 0.5rem; }
+
+/* BARRA DE PROGRESSO */
+.progress-bar-container {
+    background-color: #e2e8f0; border-radius: 20px; height: 16px; width: 100%; overflow: hidden; margin-top: 1rem;
+}
+.progress-bar-fill {
+    background-color: var(--success); height: 100%; width: 0%; transition: width 0.5s ease;
+}
+.progress-labels { display: flex; justify-content: space-between; font-size: 0.85rem; margin-top: 0.4rem; color: #4a5568; }
+
+/* TABELAS */
+.table-responsive { overflow-x: auto; margin-top: 1rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 0.75rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+th { background-color: #f7fafc; color: #4a5568; font-weight: 600; }
+.text-center { text-align: center; color: #a0aec0; }
+
+/* TELA DO CERTIFICADO MODAL */
+.cert-screen {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background-color: rgba(0,0,0,0.7); display: flex; justify-content: center; align-items: center; z-index: 9999;
+    padding: 1rem; box-sizing: border-box;
+}
+.cert-box { background: white; padding: 2rem; border-radius: 8px; max-width: 800px; width: 100%; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+.cert-border {
+    border: 15px double #aa7c11; padding: 2.5rem; text-align: center; background: #fffdf6; position: relative;
+}
+.cert-header h1 { font-family: 'Georgia', serif; font-size: 2.2rem; color: #aa7c11; margin: 0; letter-spacing: 2px; }
+.cert-sub { font-size: 0.85rem; font-weight: bold; letter-spacing: 4px; color: #4a5568; margin-top: 0.5rem; }
+.cert-body { margin: 2.5rem 0; line-height: 1.8; color: #2d3748; }
+.cert-body h2 { font-family: 'Georgia', serif; font-size: 1.8rem; color: #1a202c; margin: 0.8rem 0; text-decoration: underline; }
+.cert-body h3 { font-size: 1.3rem; color: #aa7c11; margin: 0.8rem 0; }
+.cert-footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 3rem; }
+.cert-signature { width: 45%; text-align: center; font-size: 0.9rem; }
+.cert-signature .line { border-bottom: 1px solid #718096; margin-bottom: 0.4rem; }
+.cert-validation { text-align: right; font-size: 0.75rem; color: #718096; }
+.cert-validation span { font-family: monospace; font-weight: bold; color: #2d3748; font-size: 0.85rem; }
+
+.cert-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1.5rem; }
+.btn-print { background-color: #38a169; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 4px; font-weight: bold; cursor: pointer; }
+.btn-close { background-color: #718096; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 4px; font-weight: bold; cursor: pointer; }
+
+/* REGRAS EXCLUSIVAS DE IMPRESSÃO */
+@media print {
+    body * { display: none !important; }
+    #certificateScreen, #certificateScreen * { display: block !important; }
+    .cert-screen { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: white !important; padding: 0 !important; }
+    .cert-box { max-width: 100% !important; box-shadow: none !important; padding: 0 !important; }
+    .cert-border { background: #fffdf6 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .non-printable { display: none !important; }
+}

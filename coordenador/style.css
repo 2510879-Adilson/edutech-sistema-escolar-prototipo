@@ -1,0 +1,100 @@
+/* style.css - Exclusivo do Ambiente Coordenador */
+:root {
+    --primary: #1a202c;
+    --accent: #3182ce;
+    --success: #38a169;
+    --danger: #e53e3e;
+    --bg: #f7fafc;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    margin: 0; padding: 0; color: #2d3748;
+}
+
+/* NAVBAR */
+.navbar {
+    background-color: var(--primary); color: white;
+    padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center;
+}
+.nav-brand { font-size: 1.25rem; font-weight: bold; }
+.nav-brand span { font-weight: 300; font-size: 0.85rem; border: 1px solid white; padding: 0.15rem 0.4rem; border-radius: 4px; margin-left: 5px; }
+.btn-logout {
+    background: transparent; border: 1px solid rgba(255,255,255,0.4);
+    color: white; padding: 0.4rem 0.8rem; border-radius: 4px; cursor: pointer;
+}
+
+/* LAYOUT */
+.dashboard-container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; display: flex; flex-direction: column; gap: 1.5rem; }
+
+/* METRIC CARDS */
+.analytics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.metric-card { background: white; padding: 1.5rem; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); border: 1px solid var(--border); }
+.metric-card h3 { margin: 0; font-size: 0.9rem; color: #718096; text-transform: uppercase; letter-spacing: 0.5px; }
+.metric-value { margin: 0.5rem 0 0 0; font-size: 1.75rem; font-weight: bold; color: var(--primary); }
+
+/* CARDS */
+.card { background: var(--card-bg); padding: 1.5rem; border-radius: 6px; border: 1px solid var(--border); box-shadow: 0 2px 4px rgba(0,0,0,0.01); }
+.card h2 { margin-top: 0; font-size: 1.2rem; border-bottom: 2px solid var(--bg); padding-bottom: 0.5rem; color: var(--primary); }
+.instrucao { font-size: 0.85rem; color: #718096; margin-top: -0.3rem; margin-bottom: 1.5rem; }
+.grid-2-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 1.5rem; }
+
+/* ABAS */
+.tabs-container { display: flex; gap: 0.5rem; border-bottom: 2px solid var(--border); }
+.tab-btn {
+    padding: 0.75rem 1.25rem; background: #e2e8f0; border: none; font-size: 0.9rem;
+    border-radius: 4px 4px 0 0; cursor: pointer; font-weight: bold; color: #4a5568; position: relative;
+}
+.tab-btn.active { background: var(--card-bg); color: var(--accent); border: 1px solid var(--border); border-bottom: 2px solid white; margin-bottom: -2px; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.badge-notif { background: var(--danger); color: white; border-radius: 50%; padding: 0.1rem 0.4rem; font-size: 0.75rem; margin-left: 4px; }
+
+/* TABELAS */
+.table-responsive { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 0.75rem; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+th { background-color: #f7fafc; color: #4a5568; font-weight: 600; }
+
+/* COMPONENTES DE FORMULÁRIO INLINE */
+.inline-form { display: flex; gap: 0.5rem; }
+.inline-form input { flex: 1; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; }
+.inline-form button { background: var(--accent); color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; font-weight: bold; }
+
+.inline-form-triple { display: flex; gap: 0.5rem; }
+.inline-form-triple select { flex: 1; padding: 0.6rem; border: 1px solid var(--border); border-radius: 4px; }
+.inline-form-triple button { background: var(--primary); color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 4px; cursor: pointer; font-weight: bold; }
+
+/* BOTÕES DE LINHA */
+.btn-toggle-fin { border: none; padding: 0.35rem 0.6rem; border-radius: 4px; font-weight: bold; font-size: 0.8rem; cursor: pointer; }
+.fin-ok { background: #c6f6d5; color: #22543d; }
+.fin-debt { background: #fed7d7; color: #742a2a; }
+.btn-approve { background: var(--success); color: white; border: none; padding: 0.35rem 0.75rem; border-radius: 4px; font-weight: bold; font-size: 0.8rem; cursor: pointer; margin-right: 0.25rem; }
+.btn-del { background: #edf2f7; color: var(--danger); border: 1px solid var(--border); padding: 0.35rem 0.6rem; border-radius: 4px; font-size: 0.8rem; cursor: pointer; font-weight: bold; }
+.btn-del:hover { background: var(--danger); color: white; }
+
+.tag-ok { background: #e2e8f0; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.8rem; font-weight: 500; }
+.status-txt { font-size: 0.8rem; color: #718096; }
+
+/* RELATÓRIOS E IMPRESSÃO */
+.report-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px double var(--primary); padding-bottom: 0.75rem; margin-bottom: 1.5rem; }
+.report-header h2 { border: none !important; margin: 0 !important; padding: 0 !important; }
+.section-title { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.5px; color: #4a5568; margin-bottom: 0.5rem; border-left: 4px solid var(--accent); padding-left: 0.5rem; }
+.btn-print { background: var(--success); color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 4px; font-weight: bold; cursor: pointer; }
+
+.status-indicator { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: bold; }
+.ind-ok { background: #c6f6d5; color: #22543d; }
+.ind-curve { background: #e2e8f0; color: #4a5568; }
+
+/* FOLHA DE ESTILO CRÍTICA DE IMPRESSÃO */
+@media print {
+    body { background: white !important; color: black !important; }
+    .non-printable { display: none !important; }
+    .dashboard-container { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+    .printable-card { border: none !important; box-shadow: none !important; padding: 0 !important; }
+    #tab-relatorios { display: block !important; }
+    th { background-color: #f2f2f2 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

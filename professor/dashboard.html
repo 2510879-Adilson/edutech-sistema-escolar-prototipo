@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTech - Painel do Professor</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Paleta de Cores Unificada com o Sistema */
+        :root {
+            --primary-color: #1e40af;       
+            --primary-hover: #1d4ed8;
+            --bg-main: #f8fafc;             
+            --text-main: #0f172a;           
+            --text-muted: #475569;         
+            --success: #16a34a;             
+            --warning: #ea580c;             
+            --danger: #dc2626;              
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0;
+        }
+
+        /* BARRA DO TOPO */
+        .navbar {
+            background: #102a43; 
+            border-bottom: 3px solid #1982c4; 
+            padding: 1.1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-brand {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-brand span {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+            font-weight: 600;
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        #txtNomeProfessor {
+            font-weight: 700;
+            color: #e2e8f0;
+            font-size: 1rem;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+            padding-right: 1.5rem;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-logout {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+            padding: 0.6rem 1.3rem;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .btn-logout:hover {
+            background: var(--danger);
+            color: #ffffff;
+            border-color: var(--danger);
+            box-shadow: 0 4px 14px rgba(220, 38, 26, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* CONTAINER E NAVEGAÇÃO */
+        .container {
+            padding: 2rem;
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2rem;
+            border-radius: 6px;
+        }
+
+        .tab-btn.active {
+            background: #eff6ff;
+            color: var(--primary-color);
+        }
+
+        .panel-content {
+            display: none;
+        }
+
+        .panel-content.active {
+            display: block;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            color: var(--text-main);
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        p.instrucao {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        select, input[type="number"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: #ffffff;
+            color: var(--text-main);
+            font-weight: 600;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        /* INPUT BLOQUEADO (TRAVADO) */
+        input[type="number"]:disabled {
+            background: #f1f5f9;
+            color: #64748b;
+            border-color: #e2e8f0;
+            cursor: not-allowed;
+        }
+
+        /* TABELAS */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th {
+            background: #f8fafc;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            padding: 0.85rem 1rem;
+            border-bottom: 2px solid #e2e8f0;
+            text-align: left;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #edf2f7;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .total-parcial-badge {
+            background: #f0fdf4;
+            color: #16a34a;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-weight: 800;
+            border: 1px solid #bbf7d0;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #1e40af;
+            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+        }
+
+        .btn-primary:disabled {
+            background: #cbd5e1;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .checkbox-large {
+            width: 1.3rem;
+            height: 1.3rem;
+            cursor: pointer;
+            accent-color: var(--danger);
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 2rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">EduTech <span>Professor</span></div>
+        <div class="nav-user">
+            <span id="txtNomeProfessor">Carregando...</span>
+            <button class="btn-logout" onclick="efetuarLogout()">🚪 Sair do Sistema</button>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="alternarAba('abaNotas')">📊 Lançamento de Notas</button>
+            <button class="tab-btn" onclick="alternarAba('abaFrequencia')">📅 Lançamento de Frequência</button>
+        </div>
+
+        <div id="abaNotas" class="panel-content active">
+            <div class="card">
+                <h2>Gerenciamento de Notas por Disciplina</h2>
+                <p class="instrucao">Notas já salvas ficam bloqueadas para auditoria. Insira novos dados nos campos abertos.</p>
+                
+                <div style="margin-bottom: 1.5rem; max-width: 400px;">
+                    <label for="selectMateriaNotas">Selecione a Disciplina:</label>
+                    <select id="selectMateriaNotas" onchange="atualizarListaAlunosNotas()">
+                        <option value="" disabled selected>Carregando suas matérias...</option>
+                    </select>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Estudante</th>
+                                <th style="width: 110px;">Mod. 1 (25p)</th>
+                                <th style="width: 110px;">Mod. 2 (25p)</th>
+                                <th style="width: 110px;">Mod. 3 (25p)</th>
+                                <th style="width: 110px;">Mod. 4 (25p)</th>
+                                <th style="text-align: center; width: 130px;">Total Parcial</th>
+                                <th style="text-align: center; width: 120px;">Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaAlunosNotas">
+                            <tr>
+                                <td colspan="7" class="empty-state">Selecione uma disciplina acima para exibir a listagem.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="abaFrequencia" class="panel-content">
+            <div class="card">
+                <h2>Diário de Classe - Lançamento de Faltas Coletivo</h2>
+                <p class="instrucao">Selecione a matéria. Marque a caixa <strong>apenas</strong> dos alunos que <strong>faltaram</strong> no dia de hoje.</p>
+                
+                <div style="margin-bottom: 1.5rem; max-width: 400px;">
+                    <label for="selectMateriaFrequencia">Selecione a Disciplina:</label>
+                    <select id="selectMateriaFrequencia" onchange="atualizarListaAlunosFrequencia()">
+                        <option value="" disabled selected>Carregando suas matérias...</option>
+                    </select>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome do Estudante</th>
+                                <th style="text-align: center; width: 250px;">Faltas Acumuladas Atuais</th>
+                                <th style="text-align: center; width: 180px;">Marcar Faltante (Ausente)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaAlunosFrequencia">
+                            <tr>
+                                <td colspan="3" class="empty-state">Selecione uma disciplina acima para processar a chamada em lote.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="areaBotaoFrequencia" style="margin-top: 1.5rem; text-align: right; display: none;">
+                    <button class="btn-primary" style="background: var(--success);" onclick="salvarFrequenciaEmLote()">💾 Salvar Frequência do Lote</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="../banco.js"></script>
+    <script>
+        let professorLogadoGlobal = null;
+        let materiasDoProfessor = [];
+
+        window.onload = function() {
+            const sessao = checarSessao('professor');
+            if(!sessao) return;
+            
+            professorLogadoGlobal = sessao.usuario;
+            document.getElementById('txtNomeProfessor').innerText = `Prof. ${professorLogadoGlobal}`;
+            
+            mapearMateriasDoProfessor();
+            popularSelectsMaterias();
+        };
+
+        function alternarAba(idAba) {
+            document.querySelectorAll('.panel-content').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(idAba).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function mapearMateriasDoProfessor() {
+            let db = obterBanco();
+            materiasDoProfessor = [];
+            let nomeLogado = professorLogadoGlobal.toLowerCase().trim();
+
+            if (db.vinculosProfessores) {
+                for (let profCadastrado in db.vinculosProfessores) {
+                    let profLimpo = profCadastrado.toLowerCase().trim();
+                    if (profLimpo.includes(nomeLogado) || nomeLogado.includes(profLimpo)) {
+                        let disciplinas = db.vinculosProfessores[profCadastrado] || [];
+                        disciplinas.forEach(m => {
+                            if (!materiasDoProfessor.includes(m)) materiasDoProfessor.push(m);
+                        });
+                    }
+                }
+            }
+        }
+
+        function popularSelectsMaterias() {
+            const selNotas = document.getElementById('selectMateriaNotas');
+            const selFreq = document.getElementById('selectMateriaFrequencia');
+
+            if(materiasDoProfessor.length === 0) {
+                const optAviso = '<option value="" disabled selected>Nenhuma matéria vinculada a você</option>';
+                selNotas.innerHTML = optAviso; selFreq.innerHTML = optAviso;
+                return;
+            }
+
+            let opcoes = '<option value="" disabled selected>Escolha uma de suas matérias...</option>';
+            materiasDoProfessor.forEach(m => opcoes += `<option value="${m}">${m}</option>`);
+            selNotas.innerHTML = opcoes; selFreq.innerHTML = opcoes;
+        }
+
+        // ABA 1: NOTAS COM BLOQUEIO E TOTAL PARCIAL
+        function atualizarListaAlunosNotas() {
+            const materiaSelecionada = document.getElementById('selectMateriaNotas').value;
+            const tabela = document.getElementById('tabelaAlunosNotas');
+            let db = obterBanco();
+
+            if(!materiaSelecionada) return;
+
+            let alunosMatriculados = db.listaAlunos.filter(a => 
+                a.materia && a.materia.toLowerCase().trim() === materiaSelecionada.toLowerCase().trim() && 
+                a.statusMatricula === "Matriculado" && !a.pendenciaFinanceira
+            );
+
+            if(alunosMatriculados.length === 0) {
+                tabela.innerHTML = `<tr><td colspan="7" class="empty-state">Nenhum aluno ativo em ${materiaSelecionada}.</td></tr>`;
+                return;
+            }
+
+            tabela.innerHTML = alunosMatriculados.map(aluno => {
+                let nm = aluno.notasModulos || { n1: null, n2: null, n3: null, n4: null };
+                
+                // Calcula o Total Parcial (Soma apenas os valores numéricos válidos já salvos)
+                let totalParcial = (Number(nm.n1)||0) + (Number(nm.n2)||0) + (Number(nm.n3)||0) + (Number(nm.n4)||0);
+
+                // Define as regras de travamento individual por módulo
+                let t1 = (nm.n1 !== null && nm.n1 !== "") ? "disabled" : "";
+                let t2 = (nm.n2 !== null && nm.n2 !== "") ? "disabled" : "";
+                let t3 = (nm.n3 !== null && nm.n3 !== "") ? "disabled" : "";
+                let t4 = (nm.n4 !== null && nm.n4 !== "") ? "disabled" : "";
+
+                // Se todos os 4 já estiverem preenchidos, desativa o botão de salvar da linha
+                let todosPreenchidos = (t1 && t2 && t3 && t4) ? "disabled" : "";
+
+                return `
+                    <tr>
+                        <td><strong>${aluno.nome}</strong></td>
+                        <td><input type="number" id="n1_${aluno.id}" min="0" max="25" value="${nm.n1 !== null ? nm.n1 : ''}" ${t1} placeholder="0-25"></td>
+                        <td><input type="number" id="n2_${aluno.id}" min="0" max="25" value="${nm.n2 !== null ? nm.n2 : ''}" ${t2} placeholder="0-25"></td>
+                        <td><input type="number" id="n3_${aluno.id}" min="0" max="25" value="${nm.n3 !== null ? nm.n3 : ''}" ${t3} placeholder="0-25"></td>
+                        <td><input type="number" id="n4_${aluno.id}" min="0" max="25" value="${nm.n4 !== null ? nm.n4 : ''}" ${t4} placeholder="0-25"></td>
+                        <td style="text-align: center;">
+                            <span class="total-parcial-badge">${totalParcial} pts</span>
+                        </td>
+                        <td style="text-align: center;">
+                            <button class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;" ${todosPreenchidos} onclick="salvarNotaIndividual(${aluno.id})">Salvar</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function salvarNotaIndividual(idAluno) {
+            let db = obterBanco();
+            let idx = db.listaAlunos.findIndex(a => a.id === idAluno);
+
+            if(idx === -1) return alert("Aluno não localizado.");
+
+            let atual = db.listaAlunos[idx].notasModulos || { n1: null, n2: null, n3: null, n4: null };
+
+            // Captura os valores da tela (se o campo estiver bloqueado, mantém o valor original estável)
+            let n1Input = document.getElementById(`n1_${idAluno}`);
+            let n2Input = document.getElementById(`n2_${idAluno}`);
+            let n3Input = document.getElementById(`n3_${idAluno}`);
+            let n4Input = document.getElementById(`n4_${idAluno}`);
+
+            let n1 = n1Input.disabled ? atual.n1 : parseFloat(n1Input.value);
+            let n2 = n2Input.disabled ? atual.n2 : parseFloat(n2Input.value);
+            let n3 = n3Input.disabled ? atual.n3 : parseFloat(n3Input.value);
+            let n4 = n4Input.disabled ? atual.n4 : parseFloat(n4Input.value);
+
+            // Validação de limite institucional
+            if([n1, n2, n3, n4].some(n => !isNaN(n) && n !== null && (n < 0 || n > 25))) {
+                return alert("Atenção! Cada módulo aceita notas apenas de 0 a 25 pontos.");
+            }
+
+            db.listaAlunos[idx].notasModulos = {
+                n1: (isNaN(n1) || n1 === null) ? null : n1,
+                n2: (isNaN(n2) || n2 === null) ? null : n2,
+                n3: (isNaN(n3) || n3 === null) ? null : n3,
+                n4: (isNaN(n4) || n4 === null) ? null : n4
+            };
+
+            salvarBanco(db);
+            alert(`Notas de ${db.listaAlunos[idx].nome} registradas e travadas com sucesso!`);
+            atualizarListaAlunosNotas();
+        }
+
+        // ABA 2: FREQUÊNCIA
+        function atualizarListaAlunosFrequencia() {
+            const materiaSelecionada = document.getElementById('selectMateriaFrequencia').value;
+            const tabela = document.getElementById('tabelaAlunosFrequencia');
+            const areaBotao = document.getElementById('areaBotaoFrequencia');
+            let db = obterBanco();
+
+            if(!materiaSelecionada) return;
+
+            let alunosMatriculados = db.listaAlunos.filter(a => 
+                a.materia && a.materia.toLowerCase().trim() === materiaSelecionada.toLowerCase().trim() && 
+                a.statusMatricula === "Matriculado" && !a.pendenciaFinanceira
+            );
+
+            if(alunosMatriculados.length === 0) {
+                tabela.innerHTML = `<tr><td colspan="3" class="empty-state">Nenhum aluno ativo em ${materiaSelecionada}.</td></tr>`;
+                areaBotao.style.display = "none";
+                return;
+            }
+
+            areaBotao.style.display = "block";
+            tabela.innerHTML = alunosMatriculados.map(aluno => {
+                let faltasAtuais = aluno.faltas || 0;
+                return `
+                    <tr>
+                        <td><strong>${aluno.nome}</strong></td>
+                        <td style="text-align: center; font-weight:700;">${faltasAtuais} faltas</td>
+                        <td class="checkbox-container">
+                            <input type="checkbox" class="checkbox-large" data-aluno-id="${aluno.id}">
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function salvarFrequenciaEmLote() {
+            const materiaSelecionada = document.getElementById('selectMateriaFrequencia').value;
+            if(!materiaSelecionada) return;
+
+            let db = obterBanco();
+            const checkboxes = document.querySelectorAll('#tabelaAlunosFrequencia input[type="checkbox"]');
+            let totalFaltasLancadas = 0;
+
+            checkboxes.forEach(cb => {
+                if(cb.checked) {
+                    let idAluno = parseInt(cb.getAttribute('data-aluno-id'));
+                    let idx = db.listaAlunos.findIndex(a => a.id === idAluno);
+                    if(idx !== -1) {
+                        db.listaAlunos[idx].faltas = (db.listaAlunos[idx].faltas || 0) + 1;
+                        totalFaltasLancadas++;
+                    }
+                }
+            });
+
+            salvarBanco(db);
+            alert(`Diário processado! Registrada +1 falta para os ${totalFaltasLancadas} aluno(s) marcado(s).`);
+            atualizarListaAlunosFrequencia();
+        }
+    </script>
+</body>
+</html>

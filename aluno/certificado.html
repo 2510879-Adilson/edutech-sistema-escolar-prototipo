@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTech - Certificado de Conclusão</title>
+    <style>
+        :root {
+            --primary-color: #00a8ff;
+            --text-main: #2d3748;
+            --text-muted: #718096;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: #f0f4f8;
+            color: var(--text-main);
+            margin: 0;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .actions-bar {
+            width: 100%;
+            max-width: 850px;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-back {
+            background-color: #ffffff;
+            color: var(--text-main);
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-back:hover {
+            background-color: #f1f5f9;
+        }
+
+        .btn-print {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 168, 255, 0.2);
+        }
+
+        .btn-print:hover {
+            background-color: #0097e6;
+        }
+
+        .certificate-border {
+            background: #ffffff;
+            width: 100%;
+            max-width: 850px;
+            padding: 3rem;
+            box-sizing: border-box;
+            border: 15px double #00a8ff;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            position: relative;
+            background-image: radial-gradient(circle, #fafbfc 10%, transparent 11%);
+            background-size: 20px 20px;
+        }
+
+        .institution-logo {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #0056b3;
+            letter-spacing: -1px;
+            margin-bottom: 2rem;
+        }
+
+        .institution-logo span {
+            color: var(--primary-color);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            color: #1a202c;
+            margin: 0 0 2rem 0;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .cert-text {
+            font-size: 1.25rem;
+            line-height: 2;
+            color: #4a5568;
+            max-width: 700px;
+            margin: 0 auto 3rem auto;
+            text-align: justify;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #1a202c;
+            border-bottom: 1px dotted #718096;
+            padding: 0 4px;
+        }
+
+        .signatures-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 4rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        .signature-block {
+            width: 220px;
+        }
+
+        .line {
+            border-top: 1px solid #718096;
+            margin-bottom: 0.5rem;
+        }
+
+        .role {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .actions-bar {
+                display: none !important;
+            }
+            .certificate-border {
+                box-shadow: none !important;
+                border: 15px double #000000 !important;
+                margin: 0;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA DE AÇÕES -->
+    <div class="actions-bar">
+        <a href="dashboard.html" class="btn btn-back">← Voltar pro Sistema</a>
+        <button onclick="window.print()" class="btn btn-print">🖨️ Imprimir Certificado</button>
+    </div>
+
+    <!-- CERTIFICADO -->
+    <div class="certificate-border">
+        <div class="institution-logo">EduTech<span>.</span></div>
+        
+        <h1>Certificado de Conclusão</h1>
+        
+        <p class="cert-text">
+            Certificamos para os devidos fins de direito que o(a) estudante 
+            <span class="highlight" id="lblNomeAluno">---</span> concluiu com aproveitamento satisfatório 
+            as atividades avaliativas e modulares referentes ao componente curricular de 
+            <span class="highlight" id="lblMateria">---</span>, alcançando a nota total de 
+            <span class="highlight" id="lblNota">--- pontos</span> e cumprindo com a carga horária e a frequência 
+            institucional exigida por esta organização de ensino.
+        </p>
+
+        <div class="signatures-container">
+            <div class="signature-block">
+                <div class="line"></div>
+                <div>Secretaria Acadêmica</div>
+                <div class="role">Registros EduTech</div>
+            </div>
+            <div class="signature-block">
+                <div class="line"></div>
+                <div>Coordenação do Curso</div>
+                <div class="role">Homologação Digital</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../banco.js"></script>
+    <script>
+        window.onload = function() {
+            const sessao = checarSessao('aluno');
+            if(!sessao) return;
+
+            let db = obterBanco();
+            let aluno = db.listaAlunos.find(a => a.nome && a.nome.toLowerCase() === sessao.usuario.toLowerCase());
+
+            if(!aluno) {
+                alert("Erro ao resgatar credenciais!");
+                window.location.href = "dashboard.html";
+                return;
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const origem = urlParams.get('origem');
+            const idxParam = urlParams.get('idx');
+
+            let materiaExibir = "";
+            let notaExibir = "";
+            let repassouRegra = false;
+
+            if (origem === "historico" && idxParam !== null) {
+                let index = parseInt(idxParam);
+                if (aluno.historicoConclusoes && aluno.historicoConclusoes[index]) {
+                    let hist = aluno.historicoConclusoes[index];
+                    // Dupla checagem de integridade contra fraude por URL manual
+                    let fAprov = hist.faltas !== undefined ? hist.faltas <= 10 : true;
+                    if (hist.nota >= 60 && fAprov) {
+                        materiaExibir = hist.materia;
+                        notaExibir = hist.nota;
+                        repassouRegra = true;
+                    }
+                }
+            } else {
+                let analise = calcularSituacaoAluno(aluno);
+                if (analise.situacao === "Concluído") {
+                    materiaExibir = aluno.materia;
+                    notaExibir = analise.somaNotas;
+                    repassouRegra = true;
+                }
+            }
+
+            // TRAVA DE SEGURANÇA SE A NOTA E REGRAS NÃO FOREM VÁLIDAS
+            if (!repassouRegra || !materiaExibir) {
+                alert("Acesso negado. Certificados só podem ser gerados para disciplinas com aprovação (Nota ≥ 60 e Faltas ≤ 10).");
+                window.location.href = "dashboard.html";
+                return;
+            }
+
+            document.getElementById('lblNomeAluno').innerText = aluno.nome;
+            document.getElementById('lblMateria').innerText = materiaExibir;
+            document.getElementById('lblNota').innerText = notaExibir;
+        };
+    </script>
+</body>
+</html>

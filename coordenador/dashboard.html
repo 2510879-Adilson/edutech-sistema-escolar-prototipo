@@ -37,8 +37,8 @@
             <button class="tab-btn active" onclick="switchTab(event, 'tab-secretaria')">
                 👥 Secretaria Acadêmica <span id="badgeNotificacaoCoordenador" class="badge-notif" style="display:none;">0</span>
             </button>
-            <button class="tab-btn" onclick="switchTab(event, 'tab-estrutura')">🏫 Infraestrutura & Vínculos</button>
-            <button class="tab-btn" onclick="switchTab(event, 'tab-relatorios')">📋 Relatórios Consolidados</button>
+            <button class="tab-btn" onclick="switchTab(event, 'tab-estrutura')">Infraestrutura & Vínculos</button>
+            <button class="tab-btn" onclick="switchTab(event, 'tab-relatorios')">Relatórios Consolidados</button>
         </div>
 
         <div id="tab-secretaria" class="tab-content active non-printable">
@@ -100,7 +100,7 @@
                 <div class="inline-form-triple">
                     <select id="selectVinculoProf"></select>
                     <select id="selectVinculoTurma"></select>
-                    <button onclick="vincularDisciplinaProfessor()">🔗 Confirmar Vínculo</button>
+                    <button onclick="vincularDisciplinaProfessor()">Confirmar Vínculo</button>
                 </div>
             </div>
         </div>
@@ -109,7 +109,7 @@
             <div class="card printable-card">
                 <div class="report-header">
                     <h2>Relatório Consolidado de Aproveitamento e Auditoria</h2>
-                    <button class="btn-print non-printable" onclick="window.print()">🖨️ Exportar Documento / Imprimir</button>
+                    <button class="btn-print non-printable" onclick="window.print()">Exportar Documento / Imprimir</button>
                 </div>
                 
                 <h3 class="section-title">Acompanhamento Acadêmico de Alunos</h3>
@@ -185,7 +185,7 @@
                     <td><strong>${a.nome || 'Sem Nome'}</strong></td>
                     <td>
                         <button class="btn-toggle-fin ${a.pendenciaFinanceira?'fin-debt':'fin-ok'}" onclick="alternarFinanceiro(${a.id})">
-                            ${a.pendenciaFinanceira ? '🔴 Devedor' : '🟢 Adimplente'}
+                            ${a.pendenciaFinanceira ? 'Devedor' : 'Adimplente'}
                         </button>
                     </td>
                     <td><span class="status-txt">${a.statusMatricula || 'Desconhecido'}</span></td>
@@ -235,14 +235,14 @@
                         <td><strong>${analise.somaNotas} pts</strong></td>
                         <td>${analise.totalFaltas}</td>
                         <td>${analise.frequenciaPercent.toFixed(0)}%</td>
-                        <td>${a.pendenciaFinanceira ? '❌ Devedor' : '✅ Regular'}</td>
+                        <td>${a.pendenciaFinanceira ? 'Devedor' : 'Regular'}</td>
                         <td><span class="status-indicator ${analise.situacao==='Concluído'?'ind-ok':'ind-curve'}">${analise.situacao}</span></td>
                     </tr>`;
             }).join('');
 
             document.getElementById('relatorioProfessoresCorpo').innerHTML = (db.professores || []).map(p => {
                 let turmasLecionadas = (db.vinculosProfessores && db.vinculosProfessores[p]) ? db.vinculosProfessores[p] : [];
-                return `<tr><td><strong>${p}</strong></td><td>${turmasLecionadas.length > 0 ? turmasLecionadas.join(', ') : '⚠️ Nenhuma disciplina alocada'}</td></tr>`;
+                return `<tr><td><strong>${p}</strong></td><td>${turmasLecionadas.length > 0 ? turmasLecionadas.join(', ') : 'Nenhuma disciplina alocada'}</td></tr>`;
             }).join('');
         }
 

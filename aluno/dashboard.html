@@ -214,7 +214,7 @@
         <div class="nav-brand">EduTech <span>Estudante</span></div>
         <div class="nav-user">
             <span id="txtNomeAluno">Carregando...</span>
-            <button class="btn-logout" onclick="efetuarLogout()">🚪 Sair do Sistema</button>
+            <button class="btn-logout" onclick="efetuarLogout()">Sair do Sistema</button>
         </div>
     </nav>
 
@@ -223,7 +223,7 @@
         
         <!-- COMPONENTE 1: BLOQUEIO POR INADIMPLÊNCIA FINANCEIRA -->
         <div id="alertaFinanceiro" class="card-alerta" style="display: none; background: #fee2e2; border-left: 5px solid var(--danger); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; gap: 1rem; align-items: center;">
-            <div style="font-size: 2rem;">⚠️</div>
+            <div style="font-size: 2rem;"></div>
             <div>
                 <h3 style="margin: 0 0 0.25rem 0; color: var(--danger); font-weight: 700;">Acesso Restrito - Pendência Financeira Detectada</h3>
                 <p style="margin: 0; color: #7f1d1d;">Constamos uma irregularidade em sua mensalidade atual. Regularize junto à tesouraria para liberar a visualização de suas notas e boletim atualizado.</p>
@@ -245,7 +245,7 @@
         <!-- AVISO DE MATRÍCULA EM ANÁLISE -->
         <div id="painelAvisoPendente" class="card" style="display: none; border-left: 5px solid var(--warning); margin-bottom: 1.5rem; background: #fff7ed;">
             <p style="margin: 0; color: #7c2d12; font-size: 0.95rem; font-weight: 500;">
-                ⏳ <strong>Aviso da Secretaria:</strong> Sua solicitação para a disciplina <strong id="txtMateriaAvisoPendente" style="color: var(--warning);">---</strong> está em análise pela Coordenação Acadêmica. As notas serão exibidas assim que o vínculo for homologado.
+                 <strong>Aviso da Secretaria:</strong> Sua solicitação para a disciplina <strong id="txtMateriaAvisoPendente" style="color: var(--warning);">---</strong> está em análise pela Coordenação Acadêmica. As notas serão exibidas assim que o vínculo for homologado.
             </p>
         </div>
 
@@ -299,10 +299,10 @@
                     
                     <div id="areaAcoesPainel" style="display: flex; gap: 1rem;">
                         <a href="certificado.html?origem=atual" id="btnEmitirCertificadoLink" class="btn-cert-table" style="padding: 0.75rem 1.25rem; font-size: 0.95rem; display: none;">
-                            🏅 Emitir Certificado Desse Ciclo
+                            Emitir Certificado Desse Ciclo
                         </a>
                         <button id="btnIniciarNovoCicloForm" class="btn-primary" onclick="finalizarCicloEIrParaNovaMatricula()" style="display: none;">
-                            🔄 Concluir Matéria e Liberar Próxima
+                            Concluir Matéria e Liberar Próxima
                         </button>
                     </div>
                 </div>
@@ -485,7 +485,7 @@
                             <td style="text-align: center;">
                                 ${eAprovado ? `
                                     <a href="certificado.html?origem=historico&idx=${index}" class="btn-cert-table">
-                                        🏅 Imprimir
+                                        Imprimir
                                     </a>
                                 ` : `<span style="color: var(--text-muted); font-size:0.85rem; font-weight:600;">Indisponível</span>`}
                             </td>

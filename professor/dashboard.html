@@ -163,7 +163,7 @@
             color: var(--text-main);
         }
 
-        select, input[type="number"] {
+        select, input[type="number"], input[type="date"] {
             width: 100%;
             padding: 0.75rem;
             border: 1px solid #cbd5e1;
@@ -182,6 +182,18 @@
             color: #64748b;
             border-color: #e2e8f0;
             cursor: not-allowed;
+        }
+
+        .filtros-frequencia {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filtros-frequencia > div {
+            flex: 1;
+            min-width: 220px;
         }
 
         /* TABELAS */
@@ -261,6 +273,16 @@
             padding: 2rem;
             font-weight: 600;
         }
+
+        .tag-ja-faltou {
+            background: #fef3c7;
+            color: #b45309;
+            padding: 0.3rem 0.7rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            border: 1px solid #fde68a;
+        }
     </style>
 </head>
 <body>
@@ -318,13 +340,19 @@
         <div id="abaFrequencia" class="panel-content">
             <div class="card">
                 <h2>Diário de Classe - Lançamento de Faltas Coletivo</h2>
-                <p class="instrucao">Selecione a matéria. Marque a caixa <strong>apenas</strong> dos alunos que <strong>faltaram</strong> no dia de hoje.</p>
+                <p class="instrucao">Selecione a matéria e a data da aula. Marque a caixa <strong>apenas</strong> dos alunos que <strong>faltaram</strong> nessa data.</p>
                 
-                <div style="margin-bottom: 1.5rem; max-width: 400px;">
-                    <label for="selectMateriaFrequencia">Selecione a Disciplina:</label>
-                    <select id="selectMateriaFrequencia" onchange="atualizarListaAlunosFrequencia()">
-                        <option value="" disabled selected>Carregando suas matérias...</option>
-                    </select>
+                <div class="filtros-frequencia">
+                    <div>
+                        <label for="selectMateriaFrequencia">Selecione a Disciplina:</label>
+                        <select id="selectMateriaFrequencia" onchange="atualizarListaAlunosFrequencia()">
+                            <option value="" disabled selected>Carregando suas matérias...</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="inputDataFrequencia">Data da Aula:</label>
+                        <input type="date" id="inputDataFrequencia" onchange="atualizarListaAlunosFrequencia()">
+                    </div>
                 </div>
 
                 <div class="table-responsive">
@@ -332,13 +360,14 @@
                         <thead>
                             <tr>
                                 <th>Nome do Estudante</th>
-                                <th style="text-align: center; width: 250px;">Faltas Acumuladas Atuais</th>
+                                <th style="text-align: center; width: 220px;">Faltas Acumuladas Atuais</th>
+                                <th style="text-align: center; width: 160px;">Já Faltou Nesta Data?</th>
                                 <th style="text-align: center; width: 180px;">Marcar Faltante (Ausente)</th>
                             </tr>
                         </thead>
                         <tbody id="tabelaAlunosFrequencia">
                             <tr>
-                                <td colspan="3" class="empty-state">Selecione uma disciplina acima para processar a chamada em lote.</td>
+                                <td colspan="4" class="empty-state">Selecione a disciplina e a data acima para processar a chamada em lote.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -366,7 +395,16 @@
             
             mapearMateriasDoProfessor();
             popularSelectsMaterias();
+            configurarCampoData();
         };
+
+        function configurarCampoData() {
+            const inputData = document.getElementById('inputDataFrequencia');
+            const hoje = new Date();
+            const hojeStr = hoje.toISOString().split('T')[0];
+            inputData.max = hojeStr;      // bloqueia datas futuras
+            inputData.value = hojeStr;    // sugere a data de hoje por padrão
+        }
 
         function alternarAba(idAba) {
             document.querySelectorAll('.panel-content').forEach(p => p.classList.remove('active'));
@@ -496,14 +534,15 @@
             atualizarListaAlunosNotas();
         }
 
-        // ABA 2: FREQUÊNCIA
+        // ABA 2: FREQUÊNCIA (agora com data específica)
         function atualizarListaAlunosFrequencia() {
             const materiaSelecionada = document.getElementById('selectMateriaFrequencia').value;
+            const dataSelecionada = document.getElementById('inputDataFrequencia').value;
             const tabela = document.getElementById('tabelaAlunosFrequencia');
             const areaBotao = document.getElementById('areaBotaoFrequencia');
             let db = obterBanco();
 
-            if(!materiaSelecionada) return;
+            if(!materiaSelecionada || !dataSelecionada) return;
 
             let alunosMatriculados = db.listaAlunos.filter(a => 
                 a.materia && a.materia.toLowerCase().trim() === materiaSelecionada.toLowerCase().trim() && 
@@ -511,18 +550,24 @@
             );
 
             if(alunosMatriculados.length === 0) {
-                tabela.innerHTML = `<tr><td colspan="3" class="empty-state">Nenhum aluno ativo em ${materiaSelecionada}.</td></tr>`;
+                tabela.innerHTML = `<tr><td colspan="4" class="empty-state">Nenhum aluno ativo em ${materiaSelecionada}.</td></tr>`;
                 areaBotao.style.display = "none";
                 return;
             }
 
             areaBotao.style.display = "block";
             tabela.innerHTML = alunosMatriculados.map(aluno => {
-                let faltasAtuais = aluno.faltas || 0;
+                let historico = Array.isArray(aluno.historicoFaltas) ? aluno.historicoFaltas : [];
+                let faltasAtuais = historico.length;
+                let jaFaltouNestaData = historico.includes(dataSelecionada);
+
                 return `
                     <tr>
                         <td><strong>${aluno.nome}</strong></td>
                         <td style="text-align: center; font-weight:700;">${faltasAtuais} faltas</td>
+                        <td style="text-align: center;">
+                            ${jaFaltouNestaData ? '<span class="tag-ja-faltou">Já registrada</span>' : '<span style="color:#94a3b8;">—</span>'}
+                        </td>
                         <td class="checkbox-container">
                             <input type="checkbox" class="checkbox-large" data-aluno-id="${aluno.id}">
                         </td>
@@ -533,7 +578,13 @@
 
         function salvarFrequenciaEmLote() {
             const materiaSelecionada = document.getElementById('selectMateriaFrequencia').value;
+            const dataSelecionada = document.getElementById('inputDataFrequencia').value;
             if(!materiaSelecionada) return;
+
+            if(!dataSelecionada) return alert("Selecione a data da aula antes de salvar.");
+
+            const hojeStr = new Date().toISOString().split('T')[0];
+            if(dataSelecionada > hojeStr) return alert("Não é permitido lançar falta em data futura.");
 
             let db = obterBanco();
             const checkboxes = document.querySelectorAll('#tabelaAlunosFrequencia input[type="checkbox"]');
@@ -544,15 +595,24 @@
                     let idAluno = parseInt(cb.getAttribute('data-aluno-id'));
                     let idx = db.listaAlunos.findIndex(a => a.id === idAluno);
                     if(idx !== -1) {
-                        db.listaAlunos[idx].faltas = (db.listaAlunos[idx].faltas || 0) + 1;
+                        if(!Array.isArray(db.listaAlunos[idx].historicoFaltas)) {
+                            db.listaAlunos[idx].historicoFaltas = [];
+                        }
+                        // Duplicado na mesma data é permitido (ex: duas aulas no mesmo dia)
+                        db.listaAlunos[idx].historicoFaltas.push(dataSelecionada);
                         totalFaltasLancadas++;
                     }
                 }
             });
 
             salvarBanco(db);
-            alert(`Diário processado! Registrada +1 falta para os ${totalFaltasLancadas} aluno(s) marcado(s).`);
+            alert(`Diário processado! Registrada falta em ${formatarDataBR(dataSelecionada)} para os ${totalFaltasLancadas} aluno(s) marcado(s).`);
             atualizarListaAlunosFrequencia();
+        }
+
+        function formatarDataBR(dataIso) {
+            const [ano, mes, dia] = dataIso.split('-');
+            return `${dia}/${mes}/${ano}`;
         }
     </script>
 </body>

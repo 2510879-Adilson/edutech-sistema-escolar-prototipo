@@ -135,6 +135,12 @@
                 if (!professorExiste) return alert("Professor não cadastrado! Solicite ao coordenador que realize seu cadastro.");
             }
 
+            if (perfil === 'coordenador') {
+                let db = obterBanco();
+                let coordenadorExiste = (db.coordenadores || []).find(c => c && c.toLowerCase().trim() === usuario.toLowerCase().trim());
+                if (!coordenadorExiste) return alert("Acesso restrito! Apenas coordenadores cadastrados podem entrar com este perfil.");
+            }
+
             localStorage.setItem('session_user', JSON.stringify({ perfil, usuario }));
 
             if (perfil === 'aluno') window.location.href = "aluno/dashboard.html";

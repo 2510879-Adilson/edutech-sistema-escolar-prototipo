@@ -287,6 +287,23 @@
                 </div>
             </div>
 
+            <!-- DETALHAMENTO DAS DATAS DE FALTA -->
+            <div class="card" id="cardDetalheFaltas">
+                <h2>Datas das Faltas Registradas</h2>
+                <p class="instrucao" id="instrucaoSemFaltas" style="display:none;">Nenhuma falta registrada neste ciclo até o momento.</p>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Data da Ausência</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpoDetalheFaltas"></tbody>
+                    </table>
+                </div>
+            </div>
+
             <!-- CARD DE CRITÉRIOS DE APROVAÇÃO -->
             <div class="card" style="background: #f8fafc; border: 1px dashed #cbd5e1;">
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
@@ -378,12 +395,15 @@
                 document.getElementById('painelEscolhaMateria').style.display = "block";
                 popularSelectMaterias(db);
                 limparBoletimEmTela("A definir pelo aluno");
+                renderizarDetalheFaltas(aluno);
             } else if (aluno.statusMatricula === "Pendente Aprovação") {
                 document.getElementById('painelAvisoPendente').style.display = "block";
                 document.getElementById('txtMateriaAvisoPendente').innerText = aluno.materia;
                 limparBoletimEmTela(`Aguardando Homologação (${aluno.materia})`);
+                renderizarDetalheFaltas(aluno);
             } else {
                 renderizarBoletimAluno(aluno);
+                renderizarDetalheFaltas(aluno);
             }
 
             renderizarHistorico(aluno);
@@ -464,6 +484,38 @@
             }
         }
 
+        function renderizarDetalheFaltas(aluno) {
+            const corpo = document.getElementById('corpoDetalheFaltas');
+            const aviso = document.getElementById('instrucaoSemFaltas');
+            let historico = Array.isArray(aluno.historicoFaltas) ? aluno.historicoFaltas.slice() : [];
+
+            if(historico.length === 0) {
+                corpo.innerHTML = '';
+                aviso.style.display = "block";
+                return;
+            }
+
+            aviso.style.display = "none";
+            // Ordena cronologicamente (datas desconhecidas/null ficam no início)
+            historico.sort((a, b) => {
+                if(!a) return -1;
+                if(!b) return 1;
+                return a.localeCompare(b);
+            });
+
+            corpo.innerHTML = historico.map((data, index) => `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${data ? formatarDataBR(data) : 'Data não registrada (lançamento antigo)'}</td>
+                </tr>
+            `).join('');
+        }
+
+        function formatarDataBR(dataIso) {
+            const [ano, mes, dia] = dataIso.split('-');
+            return `${dia}/${mes}/${ano}`;
+        }
+
         function renderizarHistorico(aluno) {
             const corpoHist = document.getElementById('corpoHistoricoAlunos');
             if(aluno.historicoConclusoes && aluno.historicoConclusoes.length > 0) {
@@ -514,7 +566,7 @@
 
                 a.materia = "Não Definida";
                 a.statusMatricula = "Aguardando Escolha";
-                a.faltas = 0;
+                a.historicoFaltas = [];
                 a.notasModulos = { n1: null, n2: null, n3: null, n4: null };
 
                 salvarBanco(db);

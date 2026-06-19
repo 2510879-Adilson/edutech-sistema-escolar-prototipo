@@ -129,6 +129,12 @@
                 if (!alunoExiste) return alert("Estudante não localizado na base de dados!");
             }
 
+            if (perfil === 'professor') {
+                let db = obterBanco();
+                let professorExiste = (db.professores || []).find(p => p && p.toLowerCase().trim() === usuario.toLowerCase().trim());
+                if (!professorExiste) return alert("Professor não cadastrado! Solicite ao coordenador que realize seu cadastro.");
+            }
+
             localStorage.setItem('session_user', JSON.stringify({ perfil, usuario }));
 
             if (perfil === 'aluno') window.location.href = "aluno/dashboard.html";

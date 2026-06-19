@@ -1,329 +1,329 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduTech - Painel da Coordenação</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>EduTech - Painel da Coordenação</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
 
-    <nav class="navbar non-printable">
-        <div class="nav-brand">EduTech <span>Coordenação</span></div>
-        <div class="nav-user">
-            <span id="txtUser">Coordenador: Carregando...</span>
-            <button class="btn-logout" onclick="efetuarLogout()">Sair</button>
-        </div>
-    </nav>
-
-    <div class="dashboard-container">
-        
-        <div class="analytics-grid non-printable">
-            <div class="metric-card">
-                <h3>Total de Alunos</h3>
-                <p id="cardTotalAlunos" class="metric-value">0</p>
+        <nav class="navbar non-printable">
+            <div class="nav-brand">EduTech <span>Coordenação</span></div>
+            <div class="nav-user">
+                <span id="txtUser">Coordenador: Carregando...</span>
+                <button class="btn-logout" onclick="efetuarLogout()">Sair</button>
             </div>
-            <div class="metric-card">
-                <h3>Alunos Ativos (Matriculados)</h3>
-                <p id="cardAlunosAtivos" class="metric-value">0</p>
-            </div>
-            <div class="metric-card">
-                <h3>Taxa de Inadimplência</h3>
-                <p id="cardInadimplencia" class="metric-value">0%</p>
-            </div>
-        </div>
+        </nav>
 
-        <div class="tabs-container non-printable">
-            <button class="tab-btn active" onclick="switchTab(event, 'tab-secretaria')">
-                👥 Secretaria Acadêmica <span id="badgeNotificacaoCoordenador" class="badge-notif" style="display:none;">0</span>
-            </button>
-            <button class="tab-btn" onclick="switchTab(event, 'tab-estrutura')">Infraestrutura & Vínculos</button>
-            <button class="tab-btn" onclick="switchTab(event, 'tab-relatorios')">Relatórios Consolidados</button>
-        </div>
-
-        <div id="tab-secretaria" class="tab-content active non-printable">
-            <div class="card">
-                <h2>Gerenciamento de Alunos & Fluxo de Matrículas</h2>
-                <p class="instrucao">Aprove as solicitações de novos ciclos ou altere a situação financeira para impactar os painéis dos alunos.</p>
-                
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Estudante</th>
-                                <th>Financeiro</th>
-                                <th>Status Matrícula</th>
-                                <th>Ações Administrativas</th>
-                            </tr>
-                        </thead>
-                        <tbody id="listaAlunosSecretariaCorpo">
-                            </tbody>
-                    </table>
+        <div class="dashboard-container">
+            
+            <div class="analytics-grid non-printable">
+                <div class="metric-card">
+                    <h3>Total de Alunos</h3>
+                    <p id="cardTotalAlunos" class="metric-value">0</p>
+                </div>
+                <div class="metric-card">
+                    <h3>Alunos Ativos (Matriculados)</h3>
+                    <p id="cardAlunosAtivos" class="metric-value">0</p>
+                </div>
+                <div class="metric-card">
+                    <h3>Taxa de Inadimplência</h3>
+                    <p id="cardInadimplencia" class="metric-value">0%</p>
                 </div>
             </div>
-        </div>
 
-        <div id="tab-estrutura" class="tab-content non-printable">
-            <div class="grid-2-col">
-                <div class="card">
-                    <h2>Cadastrar Nova Disciplina / Curso</h2>
-                    <div class="inline-form">
-                        <input type="text" id="novaTurmaInput" placeholder="Ex: Banco de Dados">
-                        <button onclick="adicionarTurma()">Incluir</button>
-                    </div>
-                    <div class="table-responsive" style="margin-top:1rem;">
-                        <table>
-                            <thead><tr><th>Nome da Disciplina</th><th>Ação</th></tr></thead>
-                            <tbody id="listaTurmasCorpo"></tbody>
-                        </table>
-                    </div>
-                </div>
+            <div class="tabs-container non-printable">
+                <button class="tab-btn active" onclick="switchTab(event, 'tab-secretaria')">
+                    👥 Secretaria Acadêmica <span id="badgeNotificacaoCoordenador" class="badge-notif" style="display:none;">0</span>
+                </button>
+                <button class="tab-btn" onclick="switchTab(event, 'tab-estrutura')">Infraestrutura & Vínculos</button>
+                <button class="tab-btn" onclick="switchTab(event, 'tab-relatorios')">Relatórios Consolidados</button>
+            </div>
 
+            <div id="tab-secretaria" class="tab-content active non-printable">
                 <div class="card">
-                    <h2>Cadastrar Novo Professor</h2>
-                    <div class="inline-form">
-                        <input type="text" id="novoProfInput" placeholder="Ex: Profa. Dra. Marta">
-                        <button onclick="adicionarProfessor()">Incluir</button>
-                    </div>
-                    <div class="table-responsive" style="margin-top:1rem;">
+                    <h2>Gerenciamento de Alunos & Fluxo de Matrículas</h2>
+                    <p class="instrucao">Aprove as solicitações de novos ciclos ou altere a situação financeira para impactar os painéis dos alunos.</p>
+                    
+                    <div class="table-responsive">
                         <table>
-                            <thead><tr><th>Nome do Docente</th><th>Ação</th></tr></thead>
-                            <tbody id="listaProfCorpo"></tbody>
+                            <thead>
+                                <tr>
+                                    <th>Estudante</th>
+                                    <th>Financeiro</th>
+                                    <th>Status Matrícula</th>
+                                    <th>Ações Administrativas</th>
+                                </tr>
+                            </thead>
+                            <tbody id="listaAlunosSecretariaCorpo">
+                                </tbody>
                         </table>
                     </div>
                 </div>
             </div>
 
-            <div class="card" style="margin-top: 1.5rem;">
-                <h2>Atribuição de Vínculo Docente</h2>
-                <p class="instrucao">Associe um professor a uma disciplina para filtrar o acesso dele na área do docente.</p>
-                <div class="inline-form-triple">
-                    <select id="selectVinculoProf"></select>
-                    <select id="selectVinculoTurma"></select>
-                    <button onclick="vincularDisciplinaProfessor()">Confirmar Vínculo</button>
+            <div id="tab-estrutura" class="tab-content non-printable">
+                <div class="grid-2-col">
+                    <div class="card">
+                        <h2>Cadastrar Nova Disciplina / Curso</h2>
+                        <div class="inline-form">
+                            <input type="text" id="novaTurmaInput" placeholder="Ex: Banco de Dados">
+                            <button onclick="adicionarTurma()">Incluir</button>
+                        </div>
+                        <div class="table-responsive" style="margin-top:1rem;">
+                            <table>
+                                <thead><tr><th>Nome da Disciplina</th><th>Ação</th></tr></thead>
+                                <tbody id="listaTurmasCorpo"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>Cadastrar Novo Professor</h2>
+                        <div class="inline-form">
+                            <input type="text" id="novoProfInput" placeholder="Ex: Profa. Dra. Marta">
+                            <button onclick="adicionarProfessor()">Incluir</button>
+                        </div>
+                        <div class="table-responsive" style="margin-top:1rem;">
+                            <table>
+                                <thead><tr><th>Nome do Docente</th><th>Ação</th></tr></thead>
+                                <tbody id="listaProfCorpo"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 1.5rem;">
+                    <h2>Atribuição de Vínculo Docente</h2>
+                    <p class="instrucao">Associe um professor a uma disciplina para filtrar o acesso dele na área do docente.</p>
+                    <div class="inline-form-triple">
+                        <select id="selectVinculoProf"></select>
+                        <select id="selectVinculoTurma"></select>
+                        <button onclick="vincularDisciplinaProfessor()">Confirmar Vínculo</button>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div id="tab-relatorios" class="tab-content">
-            <div class="card printable-card">
-                <div class="report-header">
-                    <h2>Relatório Consolidado de Aproveitamento e Auditoria</h2>
-                    <button class="btn-print non-printable" onclick="window.print()">Exportar Documento / Imprimir</button>
-                </div>
-                
-                <h3 class="section-title">Acompanhamento Acadêmico de Alunos</h3>
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Estudante</th>
-                                <th>Componente Atual</th>
-                                <th>Nota Acumulada</th>
-                                <th>Faltas</th>
-                                <th>Frequência</th>
-                                <th>Financeiro</th>
-                                <th>Situação Final</th>
-                            </tr>
-                        </thead>
-                        <tbody id="relatorioAlunosCorpo">
-                            </tbody>
-                    </table>
-                </div>
+            <div id="tab-relatorios" class="tab-content">
+                <div class="card printable-card">
+                    <div class="report-header">
+                        <h2>Relatório Consolidado de Aproveitamento e Auditoria</h2>
+                        <button class="btn-print non-printable" onclick="window.print()">Exportar Documento / Imprimir</button>
+                    </div>
+                    
+                    <h3 class="section-title">Acompanhamento Acadêmico de Alunos</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Estudante</th>
+                                    <th>Componente Atual</th>
+                                    <th>Nota Acumulada</th>
+                                    <th>Faltas</th>
+                                    <th>Frequência</th>
+                                    <th>Financeiro</th>
+                                    <th>Situação Final</th>
+                                </tr>
+                            </thead>
+                            <tbody id="relatorioAlunosCorpo">
+                                </tbody>
+                        </table>
+                    </div>
 
-                <h3 class="section-title" style="margin-top: 2rem;">Alocação do Corpo Docente</h3>
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Professor</th>
-                                <th>Disciplinas Sob Responsabilidade</th>
-                            </tr>
-                        </thead>
-                        <tbody id="relatorioProfessoresCorpo">
-                            </tbody>
-                    </table>
+                    <h3 class="section-title" style="margin-top: 2rem;">Alocação do Corpo Docente</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Professor</th>
+                                    <th>Disciplinas Sob Responsabilidade</th>
+                                </tr>
+                            </thead>
+                            <tbody id="relatorioProfessoresCorpo">
+                                </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
+
         </div>
 
-    </div>
+        <script src="../banco.js"></script>
+        <script>
+            window.onload = function() {
+                const sessao = checarSessao('coordenador');
+                if(!sessao) return;
+                document.getElementById('txtUser').innerText = `Coordenador: ${sessao.usuario}`;
+                renderCoordenador();
+            };
 
-    <script src="../banco.js"></script>
-    <script>
-        window.onload = function() {
-            const sessao = checarSessao('coordenador');
-            if(!sessao) return;
-            document.getElementById('txtUser').innerText = `Coordenador: ${sessao.usuario}`;
-            renderCoordenador();
-        };
+            function switchTab(event, tabId) {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
 
-        function switchTab(event, tabId) {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-
-            event.currentTarget.classList.add('active');
-            document.getElementById(tabId).classList.add('active');
-        }
-
-        function renderCoordenador() {
-            let db = obterBanco();
-
-            // 1. Renderiza Listagem da Secretaria
-            document.getElementById('listaAlunosSecretariaCorpo').innerHTML = (db.listaAlunos || []).map(a => {
-                let acaoCentral = "";
-                if (a.statusMatricula === "Pendente Aprovação") {
-                    acaoCentral = `<button class="btn-approve" onclick="aprovarMatriculaCoord(${a.id})">Enturmar Aluno</button>`;
-                } else if (a.statusMatricula === "Aguardando Escolha") {
-                    acaoCentral = `<span class="txt-muted">Escolhendo matéria...</span>`;
-                } else {
-                    acaoCentral = `<span class="tag-ok">Alocado em ${a.materia}</span>`;
-                }
-
-                return `
-                <tr>
-                    <td><strong>${a.nome || 'Sem Nome'}</strong></td>
-                    <td>
-                        <button class="btn-toggle-fin ${a.pendenciaFinanceira?'fin-debt':'fin-ok'}" onclick="alternarFinanceiro(${a.id})">
-                            ${a.pendenciaFinanceira ? 'Devedor' : 'Adimplente'}
-                        </button>
-                    </td>
-                    <td><span class="status-txt">${a.statusMatricula || 'Desconhecido'}</span></td>
-                    <td>
-                        ${acaoCentral}
-                        <button class="btn-del" onclick="removerAluno(${a.id})">Deletar</button>
-                    </td>
-                </tr>`;
-            }).join('');
-
-            // 2. Notificação da badge de pendências de matrícula
-            let numPendentes = (db.listaAlunos || []).filter(a => a.statusMatricula === "Pendente Aprovação").length;
-            let badge = document.getElementById('badgeNotificacaoCoordenador');
-            if(badge) {
-                badge.innerText = numPendentes;
-                badge.style.display = numPendentes > 0 ? 'inline-block' : 'none';
+                event.currentTarget.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
             }
 
-            // 3. Renderiza Infraestrutura (Turmas e Professores)
-            document.getElementById('listaTurmasCorpo').innerHTML = (db.turmas || []).map((t, i) => `
-                <tr><td><strong>${t}</strong></td><td><button class="btn-del" onclick="deletarItem('turmas', ${i})">Remover</button></td></tr>`).join('');
+            function renderCoordenador() {
+                let db = obterBanco();
 
-            document.getElementById('listaProfCorpo').innerHTML = (db.professores || []).map((p, i) => `
-                <tr><td><strong>${p}</strong></td><td><button class="btn-del" onclick="deletarItem('professores', ${i})">Remover</button></td></tr>`).join('');
+                // 1. Renderiza Listagem da Secretaria
+                document.getElementById('listaAlunosSecretariaCorpo').innerHTML = (db.listaAlunos || []).map(a => {
+                    let acaoCentral = "";
+                    if (a.statusMatricula === "Pendente Aprovação") {
+                        acaoCentral = `<button class="btn-approve" onclick="aprovarMatriculaCoord(${a.id})">Enturmar Aluno</button>`;
+                    } else if (a.statusMatricula === "Aguardando Escolha") {
+                        acaoCentral = `<span class="txt-muted">Escolhendo matéria...</span>`;
+                    } else {
+                        acaoCentral = `<span class="tag-ok">Alocado em ${a.materia}</span>`;
+                    }
 
-            // Atualiza os selects de vínculo
-            document.getElementById('selectVinculoProf').innerHTML = (db.professores || []).map(p => `<option value="${p}">${p}</option>`).join('');
-            document.getElementById('selectVinculoTurma').innerHTML = (db.turmas || []).map(t => `<option value="${t}">${t}</option>`).join('');
-
-            // 4. Analytics Metrics Contínuas
-            const total = (db.listaAlunos || []).length;
-            const ativos = (db.listaAlunos || []).filter(a => a.statusMatricula === "Matriculado").length;
-            const inadimplentes = (db.listaAlunos || []).filter(a => a.pendenciaFinanceira).length;
-            const taxaInad = total > 0 ? ((inadimplentes / total) * 100).toFixed(0) : 0;
-
-            document.getElementById('cardTotalAlunos').innerText = total;
-            document.getElementById('cardAlunosAtivos').innerText = ativos;
-            document.getElementById('cardInadimplencia').innerText = `${taxaInad}%`;
-
-            // 5. Renderiza Aba de Relatórios Consolidados
-            document.getElementById('relatorioAlunosCorpo').innerHTML = (db.listaAlunos || []).map(a => {
-                const analise = calcularSituacaoAluno(a);
-                return `
+                    return `
                     <tr>
                         <td><strong>${a.nome || 'Sem Nome'}</strong></td>
-                        <td>${a.materia}</td>
-                        <td><strong>${analise.somaNotas} pts</strong></td>
-                        <td>${analise.totalFaltas}</td>
-                        <td>${analise.frequenciaPercent.toFixed(0)}%</td>
-                        <td>${a.pendenciaFinanceira ? 'Devedor' : 'Regular'}</td>
-                        <td><span class="status-indicator ${analise.situacao==='Concluído'?'ind-ok':'ind-curve'}">${analise.situacao}</span></td>
+                        <td>
+                            <button class="btn-toggle-fin ${a.pendenciaFinanceira?'fin-debt':'fin-ok'}" onclick="alternarFinanceiro(${a.id})">
+                                ${a.pendenciaFinanceira ? 'Devedor' : 'Adimplente'}
+                            </button>
+                        </td>
+                        <td><span class="status-txt">${a.statusMatricula || 'Desconhecido'}</span></td>
+                        <td>
+                            ${acaoCentral}
+                            <button class="btn-del" onclick="removerAluno(${a.id})">Deletar</button>
+                        </td>
                     </tr>`;
-            }).join('');
+                }).join('');
 
-            document.getElementById('relatorioProfessoresCorpo').innerHTML = (db.professores || []).map(p => {
-                let turmasLecionadas = (db.vinculosProfessores && db.vinculosProfessores[p]) ? db.vinculosProfessores[p] : [];
-                return `<tr><td><strong>${p}</strong></td><td>${turmasLecionadas.length > 0 ? turmasLecionadas.join(', ') : 'Nenhuma disciplina alocada'}</td></tr>`;
-            }).join('');
-        }
+                // 2. Notificação da badge de pendências de matrícula
+                let numPendentes = (db.listaAlunos || []).filter(a => a.statusMatricula === "Pendente Aprovação").length;
+                let badge = document.getElementById('badgeNotificacaoCoordenador');
+                if(badge) {
+                    badge.innerText = numPendentes;
+                    badge.style.display = numPendentes > 0 ? 'inline-block' : 'none';
+                }
 
-        function aprovarMatriculaCoord(id) {
-            let db = obterBanco();
-            let idx = db.listaAlunos.findIndex(a => a.id === id);
-            if(idx !== -1) {
-                db.listaAlunos[idx].statusMatricula = "Matriculado";
+                // 3. Renderiza Infraestrutura (Turmas e Professores)
+                document.getElementById('listaTurmasCorpo').innerHTML = (db.turmas || []).map((t, i) => `
+                    <tr><td><strong>${t}</strong></td><td><button class="btn-del" onclick="deletarItem('turmas', ${i})">Remover</button></td></tr>`).join('');
+
+                document.getElementById('listaProfCorpo').innerHTML = (db.professores || []).map((p, i) => `
+                    <tr><td><strong>${p}</strong></td><td><button class="btn-del" onclick="deletarItem('professores', ${i})">Remover</button></td></tr>`).join('');
+
+                // Atualiza os selects de vínculo
+                document.getElementById('selectVinculoProf').innerHTML = (db.professores || []).map(p => `<option value="${p}">${p}</option>`).join('');
+                document.getElementById('selectVinculoTurma').innerHTML = (db.turmas || []).map(t => `<option value="${t}">${t}</option>`).join('');
+
+                // 4. Analytics Metrics Contínuas
+                const total = (db.listaAlunos || []).length;
+                const ativos = (db.listaAlunos || []).filter(a => a.statusMatricula === "Matriculado").length;
+                const inadimplentes = (db.listaAlunos || []).filter(a => a.pendenciaFinanceira).length;
+                const taxaInad = total > 0 ? ((inadimplentes / total) * 100).toFixed(0) : 0;
+
+                document.getElementById('cardTotalAlunos').innerText = total;
+                document.getElementById('cardAlunosAtivos').innerText = ativos;
+                document.getElementById('cardInadimplencia').innerText = `${taxaInad}%`;
+
+                // 5. Renderiza Aba de Relatórios Consolidados
+                document.getElementById('relatorioAlunosCorpo').innerHTML = (db.listaAlunos || []).map(a => {
+                    const analise = calcularSituacaoAluno(a);
+                    return `
+                        <tr>
+                            <td><strong>${a.nome || 'Sem Nome'}</strong></td>
+                            <td>${a.materia}</td>
+                            <td><strong>${analise.somaNotas} pts</strong></td>
+                            <td>${analise.totalFaltas}</td>
+                            <td>${analise.frequenciaPercent.toFixed(0)}%</td>
+                            <td>${a.pendenciaFinanceira ? 'Devedor' : 'Regular'}</td>
+                            <td><span class="status-indicator ${analise.situacao==='Concluído'?'ind-ok':'ind-curve'}">${analise.situacao}</span></td>
+                        </tr>`;
+                }).join('');
+
+                document.getElementById('relatorioProfessoresCorpo').innerHTML = (db.professores || []).map(p => {
+                    let turmasLecionadas = (db.vinculosProfessores && db.vinculosProfessores[p]) ? db.vinculosProfessores[p] : [];
+                    return `<tr><td><strong>${p}</strong></td><td>${turmasLecionadas.length > 0 ? turmasLecionadas.join(', ') : 'Nenhuma disciplina alocada'}</td></tr>`;
+                }).join('');
+            }
+
+            function aprovarMatriculaCoord(id) {
+                let db = obterBanco();
+                let idx = db.listaAlunos.findIndex(a => a.id === id);
+                if(idx !== -1) {
+                    db.listaAlunos[idx].statusMatricula = "Matriculado";
+                    salvarBanco(db);
+                    alert("Aluno alocado e homologado com sucesso!");
+                    renderCoordenador();
+                }
+            }
+
+            function alternarFinanceiro(id) {
+                let db = obterBanco();
+                let idx = db.listaAlunos.findIndex(a => a.id === id);
+                if(idx !== -1) {
+                    db.listaAlunos[idx].pendenciaFinanceira = !db.listaAlunos[idx].pendenciaFinanceira;
+                    salvarBanco(db);
+                    renderCoordenador();
+                }
+            }
+
+            function removerAluno(id) {
+                if(!confirm("Deseja deletar permanentemente o registro deste aluno?")) return;
+                let db = obterBanco();
+                db.listaAlunos = db.listaAlunos.filter(a => a.id !== id);
                 salvarBanco(db);
-                alert("Aluno alocado e homologado com sucesso!");
                 renderCoordenador();
             }
-        }
 
-        function alternarFinanceiro(id) {
-            let db = obterBanco();
-            let idx = db.listaAlunos.findIndex(a => a.id === id);
-            if(idx !== -1) {
-                db.listaAlunos[idx].pendenciaFinanceira = !db.listaAlunos[idx].pendenciaFinanceira;
+            function adicionarTurma() {
+                let input = document.getElementById('novaTurmaInput');
+                let n = input.value.trim();
+                if(!n) return;
+                let db = obterBanco();
+                if(!db.turmas) db.turmas = [];
+                db.turmas.push(n);
                 salvarBanco(db);
+                input.value = '';
                 renderCoordenador();
             }
-        }
 
-        function removerAluno(id) {
-            if(!confirm("Deseja deletar permanentemente o registro deste aluno?")) return;
-            let db = obterBanco();
-            db.listaAlunos = db.listaAlunos.filter(a => a.id !== id);
-            salvarBanco(db);
-            renderCoordenador();
-        }
-
-        function adicionarTurma() {
-            let input = document.getElementById('novaTurmaInput');
-            let n = input.value.trim();
-            if(!n) return;
-            let db = obterBanco();
-            if(!db.turmas) db.turmas = [];
-            db.turmas.push(n);
-            salvarBanco(db);
-            input.value = '';
-            renderCoordenador();
-        }
-
-        function adicionarProfessor() {
-            let input = document.getElementById('novoProfInput');
-            let n = input.value.trim();
-            if(!n) return;
-            let db = obterBanco();
-            if(!db.professores) db.professores = [];
-            db.professores.push(n);
-            salvarBanco(db);
-            input.value = '';
-            renderCoordenador();
-        }
-
-        function deletarItem(chave, i) {
-            let db = obterBanco();
-            if(db && db[chave]) {
-                db[chave].splice(i, 1);
+            function adicionarProfessor() {
+                let input = document.getElementById('novoProfInput');
+                let n = input.value.trim();
+                if(!n) return;
+                let db = obterBanco();
+                if(!db.professores) db.professores = [];
+                db.professores.push(n);
                 salvarBanco(db);
+                input.value = '';
                 renderCoordenador();
             }
-        }
 
-        function vincularDisciplinaProfessor() {
-            let db = obterBanco();
-            let prof = document.getElementById('selectVinculoProf').value;
-            let turma = document.getElementById('selectVinculoTurma').value;
-            
-            if(!db.vinculosProfessores) db.vinculosProfessores = {};
-            if(!db.vinculosProfessores[prof]) db.vinculosProfessores[prof] = [];
-            
-            if(!db.vinculosProfessores[prof].includes(turma)){
-                db.vinculosProfessores[prof].push(turma);
+            function deletarItem(chave, i) {
+                let db = obterBanco();
+                if(db && db[chave]) {
+                    db[chave].splice(i, 1);
+                    salvarBanco(db);
+                    renderCoordenador();
+                }
             }
-            
-            salvarBanco(db);
-            alert(`Vínculo acadêmico registrado: ${prof} leciona ${turma}.`);
-            renderCoordenador();
-        }
-    </script>
-</body>
-</html>
+
+            function vincularDisciplinaProfessor() {
+                let db = obterBanco();
+                let prof = document.getElementById('selectVinculoProf').value;
+                let turma = document.getElementById('selectVinculoTurma').value;
+                
+                if(!db.vinculosProfessores) db.vinculosProfessores = {};
+                if(!db.vinculosProfessores[prof]) db.vinculosProfessores[prof] = [];
+                
+                if(!db.vinculosProfessores[prof].includes(turma)){
+                    db.vinculosProfessores[prof].push(turma);
+                }
+                
+                salvarBanco(db);
+                alert(`Vínculo acadêmico registrado: ${prof} leciona ${turma}.`);
+                renderCoordenador();
+            }
+        </script>
+    </body>
+    </html>
